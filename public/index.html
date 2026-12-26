@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OMG BURGERS — Swipe it. Stack it. Watch it being packed.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Preloader -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-logo">
+      <div class="bun-top"></div>
+      <div class="letters-stack">OMG</div>
+      <div class="patty"></div>
+      <div class="letters-stack sub">BURGERS</div>
+      <div class="bun-bottom"></div>
+    </div>
+    <div class="preloader-burst"></div>
+  </div>
+
+  <!-- Kitchen Ticket Navigation -->
+  <header class="navbar" id="navbar">
+    <a href="#combos" class="brand-badge" aria-label="OMG BURGERS">
+      <span class="brand-top">OMG</span>
+      <span class="brand-bottom">BURGERS<sup class="brand-reg">®</sup></span>
+    </a>
+
+    <nav class="ticket-rail" aria-label="Primary">
+      <a href="#burger-builder" class="ticket-tab">Burger</a>
+      <a href="#menu-book" class="ticket-tab">Menu</a>
+      <a href="#range" class="ticket-tab">Range</a>
+      <a href="#scale" class="ticket-tab">Build a tray</a>
+      <a href="#offers" class="ticket-tab">Offers</a>
+      <a href="#photo-blocks" class="ticket-tab">Bites</a>
+    </nav>
+
+    <div class="nav-right">
+      <a href="#order" class="ticket-tab order-btn" id="nav-order-btn">
+        <span class="order-icon">!</span>
+        <span>Order</span>
+        <span class="order-pill hidden" id="nav-order-pill">0g · ₹0</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Floating Toast -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <main>
+    <!-- 1. HERO / COMBOS -->
+    <section id="combos" class="section combos-section" style="--wall-color: #C8232C;">
+      <div class="wall-backdrop" aria-hidden="true"></div>
+      <div class="table-horizon" aria-hidden="true"></div>
+      <div class="leaf-shadows" aria-hidden="true"></div>
+      <div class="giant-bg-text" id="combo-bg-text">DOUBLE</div>
+
+      <div class="combo-stage">
+        <div class="combo-image-wrap">
+          <img id="combo-img" src="images/burger-hero.png" alt="The Double Burger Combo" />
+        </div>
+      </div>
+
+      <div class="combo-hud">
+        <div class="combo-meta">
+          <div class="combo-weight" id="combo-weight">1,036 g</div>
+          <p class="combo-desc" id="combo-desc">
+            <strong>The Double.</strong> Two patties, a boat of fries and a cold can.
+          </p>
+        </div>
+
+        <div class="combo-switcher" role="tablist" aria-label="Combos">
+          <button class="switch-arrow" id="combo-prev" aria-label="Previous combo">←</button>
+          <button class="combo-tab active" data-index="0">Double</button>
+          <button class="combo-tab" data-index="1">Wheel</button>
+          <button class="combo-tab" data-index="2">Crunch</button>
+          <button class="combo-tab" data-index="3">Lot</button>
+          <button class="switch-arrow" id="combo-next" aria-label="Next combo">→</button>
+        </div>
+
+        <div class="combo-cta">
+          <div class="combo-price" id="combo-price">₹499</div>
+          <button class="btn-cream" id="add-combo-btn">Add to order</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 11-LAYER BURGER SECTION -->
+    <section id="burger-builder" class="section builder-section">
+      <div class="wall-backdrop warm" aria-hidden="true"></div>
+      <div class="table-horizon warm" aria-hidden="true"></div>
+      <div class="leaf-shadows" aria-hidden="true"></div>
+      <div class="builder-bg-weight" id="builder-bg-weight">486 g</div>
+
+      <div class="builder-stage-layout">
+        <div class="builder-bottom-left">
+          <h2 class="builder-title">Eleven<br />layers.<br />One of<br />a kind.</h2>
+          <p class="builder-caption" id="builder-caption">
+            <strong>Sesame crown.</strong> Soft, shiny, just seeded enough.
+          </p>
+        </div>
+
+        <div class="builder-center">
+          <div class="builder-burger-wrap">
+            <img id="builder-burger-img" src="images/burger-hero.png" alt="Uniq Double 11-layer burger" />
+          </div>
+          <div class="layer-controls compact">
+            <button class="btn-terracotta" id="layer-remove-btn" aria-label="Remove layer">−</button>
+            <input type="range" id="layer-slider" min="1" max="11" value="11" aria-label="Burger layers" />
+            <button class="btn-terracotta" id="layer-add-btn" aria-label="Add layer">+</button>
+          </div>
+        </div>
+
+        <div class="builder-right-col">
+          <ul class="layer-list-clean" id="layer-list"></ul>
+          <div class="builder-cta-row">
+            <div class="builder-price" id="builder-price">₹349</div>
+            <button class="btn-red-solid" id="add-custom-burger-btn">Add the Uniq Double</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MENU BOOK -->
+    <section id="menu-book" class="section menu-section">
+      <div class="leaf-shadows" aria-hidden="true"></div>
+      <img class="table-prop left-prop" src="images/fries.png" alt="" aria-hidden="true" />
+      <img class="table-prop right-prop" src="images/pizza-wheel.png" alt="" aria-hidden="true" />
+
+      <div class="book-table">
+        <div class="menu-book" id="menu-book-el">
+          <div class="book-page left-page" id="book-left-page"></div>
+          <div class="book-spine"></div>
+          <div class="book-page right-page" id="book-right-page"></div>
+        </div>
+      </div>
+
+      <div class="book-controls">
+        <button class="switch-arrow" id="book-prev-btn" aria-label="Previous spread">←</button>
+        <div class="book-tabs" id="book-tabs"></div>
+        <button class="switch-arrow" id="book-next-btn" aria-label="Next spread">→</button>
+      </div>
+    </section>
+
+    <!-- 4. THE RANGE -->
+    <section id="range" class="section range-section" style="--range-wall: #C8232C;">
+      <div class="leaf-shadows" aria-hidden="true"></div>
+      <div class="range-top">
+        <div>
+          <span class="panel-eyebrow">PICK YOUR MOOD</span>
+          <h2>THE RANGE</h2>
+        </div>
+        <div class="range-tabs" role="tablist">
+          <button class="range-tab active" data-cat="burgers">Burgers</button>
+          <button class="range-tab" data-cat="fries">Fries</button>
+          <button class="range-tab" data-cat="combos">Combos</button>
+        </div>
+      </div>
+
+      <div class="range-grid" id="range-grid"></div>
+    </section>
+
+    <!-- 5. THE WEIGHING SCALE -->
+    <section id="scale" class="section scale-section">
+      <div class="leaf-shadows" aria-hidden="true"></div>
+      <div class="scale-layout-full">
+        <div class="scale-left">
+          <h2 class="scale-title">Pile it up.</h2>
+          <p class="scale-sub">Tap a thing. It drops. The scale does the talking.</p>
+          <div class="food-tray-grid" id="scale-food-buttons"></div>
+        </div>
+
+        <div class="scale-center">
+          <div class="scale-pan-assembly" id="scale-pan-assembly">
+            <div class="pan-pile" id="pan-items"></div>
+            <div class="scale-pan-rim"></div>
+          </div>
+          <div class="scale-neck"></div>
+          <div class="scale-body-red">
+            <div class="scale-dial-face">
+              <span class="dial-mark m0">0</span>
+              <span class="dial-mark m500">500</span>
+              <span class="dial-mark m1k">1 kg</span>
+              <span class="dial-mark m15k">1.5</span>
+              <span class="dial-mark m2k">2 kg</span>
+              <div class="dial-brand">OMG<br />BURGERS</div>
+              <div class="dial-needle" id="scale-needle"></div>
+              <div class="dial-center"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scale-right">
+          <div class="scale-weight-huge" id="scale-weight">0 g</div>
+          <div class="scale-combo-msg" id="combo-match-banner">Tap any item on the left to weigh it.</div>
+          <div class="scale-price-display">
+            <span class="price-strike hidden" id="scale-price-strike">₹0</span>
+            <strong class="price-final" id="scale-price">₹0</strong>
+          </div>
+          <div class="scale-cta-row">
+            <button class="btn-link-dark" id="scale-clear">Clear</button>
+            <button class="btn-dark-brown" id="scale-add-order">Add all of it</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TEAR-OFF OFFERS -->
+    <section id="offers" class="section offers-section">
+      <div class="offer-poster-stack" id="offer-poster-stack">
+        <!-- Posters rendered via JS -->
+      </div>
+      <div class="offer-controls">
+        <button class="btn-dark" id="tear-offer-btn">Tear this poster ↓</button>
+        <div class="offer-dots" id="offer-dots"></div>
+      </div>
+    </section>
+
+    <!-- 8. PHOTO BLOCKS WALL -->
+    <section id="photo-blocks" class="section blocks-section">
+      <div class="blocks-layout">
+        <div class="blocks-wall" id="blocks-wall" aria-label="Interactive photo block wall"></div>
+        <div class="blocks-info">
+          <span class="panel-eyebrow">TAP ANY BLOCK TO FLIP THE WALL</span>
+          <h2 id="blocks-headline">TOO BIG FOR ONE HAND.</h2>
+          <p id="blocks-sub">Click any tile to ripple-flip to the next bite.</p>
+          <div class="blocks-previews" id="blocks-previews"></div>
+          <button class="btn-cream" id="blocks-add-btn">Order this dish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ORDER & LIVE PACKING -->
+    <section id="order" class="section order-section">
+      <div class="wall-backdrop" aria-hidden="true"></div>
+      <div class="table-horizon" aria-hidden="true"></div>
+      <div class="leaf-shadows" aria-hidden="true"></div>
+
+      <div class="order-layout">
+        <div class="order-slip-wrap">
+          <div class="paper-slip" id="paper-slip">
+            <div class="slip-header">
+              <div>
+                <strong class="slip-brand">OMG BURGERS®</strong>
+                <div class="slip-sub">KITCHEN ORDER TICKET</div>
+              </div>
+              <span class="slip-badge">DINE / PACK</span>
+            </div>
+            <ul class="slip-items" id="slip-items"></ul>
+            <div class="slip-totals">
+              <div><span>Total Weight</span><strong id="slip-weight">0 g</strong></div>
+              <div class="slip-total-big"><span>Total Price</span><strong id="slip-price">₹0</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-packing-stage">
+          <div class="packing-visual" id="packing-visual">
+            <div class="packing-drop-zone" id="packing-drop-zone"></div>
+            <div class="pizza-box" id="pack-pizza-box">
+              <span class="box-lid">OMG PIZZA</span>
+              <span class="box-side">HOT &amp; FRESH</span>
+            </div>
+            <div class="paper-bag" id="pack-paper-bag">
+              <div class="bag-flap"></div>
+              <div class="bag-gusset"></div>
+              <div class="bag-logo">OMG<br />BURGERS</div>
+              <div class="bag-sticker hidden" id="bag-sticker">#UB-402</div>
+            </div>
+          </div>
+
+          <form class="order-form" id="order-form">
+            <span class="panel-eyebrow">READY WHEN YOU ARE</span>
+            <h2>WATCH IT BEING PACKED</h2>
+            <div class="form-row">
+              <input type="text" id="customer-name" placeholder="Your name" required />
+              <input type="tel" id="customer-phone" placeholder="Phone number" required />
+            </div>
+            <input type="text" id="customer-note" placeholder="Extra pickles? No onions?" />
+            <button type="submit" class="btn-cream btn-pack" id="place-order-btn">Place &amp; Pack Order</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. INTERACTIVE FOOTER -->
+  <footer class="footer-playground" id="footer">
+    <div class="footer-letters" id="footer-letters">
+      <span>O</span><span>M</span><span>G</span>
+    </div>
+    <canvas id="footer-physics-canvas"></canvas>
+    <div class="footer-bar">
+      <div><strong>OMG BURGERS</strong> · Open daily 11:00 – 23:30</div>
+      <div>Knock the food around! · <a href="#combos">Back to top ↑</a></div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "uniq-burger-3d-showcase",
+  "version": "1.0.0",
+  "description": "Interactive 3D Burger Restaurant Website inspired by Uniq Burger",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "private": true
+}
